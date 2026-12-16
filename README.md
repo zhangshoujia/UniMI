@@ -116,8 +116,13 @@ python -m mmemb.export_embeddings --checkpoint /path/to/cca-checkpoint \
 
 For the sibling data package, run the following after obtaining the images
 and placing the base model under `models/Qwen2-VL-7B`:
-Download each URL in `../UniMI_data/datasets/source_metadata/<domain>/image_urls.tsv` to
-`../UniMI_data/datasets/processed/<domain>/images/<mapped_item_id>.jpg`.
+Download each image using `large_image_url` from
+`../UniMI_data/datasets/source_metadata/<domain>/image_urls.tsv`
+and save it as
+`../UniMI_data/datasets/processed/<domain>/images/<parent_asin>.jpg`.
+
+Use the original `parent_asin` string as the filename and preserve
+any leading zeros.
 
 ```bash
 CUDA_DEVICES=0,1 bash scripts/train_spa.sh \
